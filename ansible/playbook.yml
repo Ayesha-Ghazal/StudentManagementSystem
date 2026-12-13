@@ -1,0 +1,19 @@
+---
+- name: Configure Student Management application environment
+  hosts: local
+  become: false
+  tasks:
+    - name: Ensure application configuration directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../deployment"
+        state: directory
+        mode: "0755"
+
+    - name: Ensure deployment instructions file exists
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../deployment/README.txt"
+        content: |
+          Student Management System deployment
+          Start services with: docker compose up -d --build
+          Open: http://localhost:5000
+        mode: "0644"
